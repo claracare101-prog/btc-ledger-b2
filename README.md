@@ -16,7 +16,7 @@ data, to learn the protocol — the full rules text lives in
 
 ## Layout
 
-- `bot/main.ts` — the bot (TypeScript, stdlib only). Reads protocol lines
+- `main.ts` — the bot (TypeScript, stdlib only). Reads protocol lines
   on stdin, writes one JSON decision per line on stdout.
 - `STRATEGY.md` — the strategy note (required at repo root).
 - `tools/fetch_practice.py` — fetches public Binance 15m klines
@@ -43,8 +43,8 @@ is what is being validated here, and it reproduces exactly: same asset
 
 ```sh
 python3 tools/fetch_practice.py   # re-fetch data, rewrite data/practice-lines.jsonl
-node bot/main.ts < data/practice-lines.jsonl > out/decisions-1.jsonl
-node bot/main.ts < data/practice-lines.jsonl > out/decisions-2.jsonl
+node main.ts < data/practice-lines.jsonl > out/decisions-1.jsonl
+node main.ts < data/practice-lines.jsonl > out/decisions-2.jsonl
 cmp out/decisions-1.jsonl out/decisions-2.jsonl   # must be identical
 python3 tools/score.py data/practice-lines.jsonl out/decisions-1.jsonl
 ```
